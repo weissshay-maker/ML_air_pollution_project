@@ -1,0 +1,23 @@
+# Local Python environment and generated files
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+
+# Local experiment database; review runs before publishing
+mlflow.db
+mlflow.db-shm
+mlflow.db-wal
+mlruns/
+
+# Raw source data: redistribution terms are not yet verified
+data/raw/
+
+# Course and proposal documents kept locally for reference
+ml_Project.pdf
+ml_L08_slides.pdf
+Project_proposal_shay_300132792.pdf
+atmosphere-13-01934-s001.zip
+
+# Unused duplicate of the station mapping
+data/station_name_matches.csv
