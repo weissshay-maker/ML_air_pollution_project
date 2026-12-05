@@ -22,3 +22,9 @@ The raw inputs in `data/raw` are excluded from Git until their redistribution te
 - `station_inventory.json`: the JSON response from the [government station inventory API](https://data.gov.il/api/3/action/datastore_search?resource_id=782cfb94-ebbd-4f41-aba2-80c298457a58&limit=1000).
 
 The inventory is a later snapshot. Historical station locations and both sources' reuse terms still require verification. The original local MLflow database is also excluded pending review; running the notebook creates a new database.
+
+## Model tuning
+
+The notebook tests 11 configurations across logistic regression, Random Forest, and gradient boosting using the same 3 station-aware CV folds. Each fold rebuilds neighbor features from its fitting stations only. Boosting also uses station-aware internal early stopping.
+
+The best settings from each family are refitted on all 30 training stations and compared on the same 10 external validation stations. The notebook saves the search scores, selected settings, validation metrics, and station-level errors. The 10 test stations remain locked. Probabilities have not yet been separately calibrated.
