@@ -27,4 +27,17 @@ The inventory is a later snapshot. Historical station locations and both sources
 
 The notebook tests 11 configurations across logistic regression, Random Forest, and gradient boosting using the same 3 station-aware CV folds. Each fold rebuilds neighbor features from its fitting stations only. Boosting also uses station-aware internal early stopping.
 
-The best settings from each family are refitted on all 30 training stations and compared on the same 10 external validation stations. The notebook saves the search scores, selected settings, validation metrics, and station-level errors. The 10 test stations remain locked. Probabilities have not yet been separately calibrated.
+The best settings from each family are refitted on all 30 training stations and compared on the same 10 external validation stations. The notebook saves the search scores, selected settings, validation metrics, and station-level errors. The 10 test stations remain locked. Probability calibration is checked separately below.
+
+## Probability calibration
+
+The notebook compares the CV-selected Random Forest with a sigmoid adjustment fitted using out-of-fold predictions from the 30 training stations. Each fold rebuilds the neighbor network. The adjustment uses unpenalized logistic regression on the forest probabilities.
+
+On external validation, count MAE was 21.64 days before adjustment and 22.44 days after adjustment. Brier score also increased. The original forest remains the preferred candidate. The notebook includes calibration curves, station-level comparisons, and the fitted candidate inference pipeline. Its probability transformer is defined in `src/probability_calibration.py`.
+
+## Required analysis components
+
+- **Error analysis:** station-level count errors, neighbor-distance groups, calendar-month patterns, and a detailed ASHALIM review.
+- **Unsupervised analysis:** Isolation Forest fitted on training features only, with validation anomaly groups, class-specific errors, and unusual-case review.
+
+The notebook clearly labels both required components. It uses the preferred Random Forest without sigmoid adjustment. The new analyses explain limitations without changing the classifier, removing observations, or using test stations.
