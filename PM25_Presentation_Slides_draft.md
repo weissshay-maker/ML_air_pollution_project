@@ -242,7 +242,7 @@ The model offers a modest improvement in this test, but errors can be large. It 
 
 ## Questions to prepare for
 
-- Why split by station instead of by year? The intended use is estimating historical pollution at a new location using the same day's existing station readings. The instructor approved the location-based design. It does not test future-year forecasting.
+- Why split by station instead of by year? The intended use is estimating historical pollution at a new location using the same day's existing station readings.
 - Is the improvement certain? No. The test included 10 stations and its uncertainty range includes no improvement.
 - Why sum probabilities? Their sum gives the expected number of high days over the days with predictions. A daily yes-or-no threshold is not needed for this count.
 - Does a lower count error mean the model can choose where to install a station? Not by itself. We did not test how well it ranks locations, and selection criteria have not been agreed.
