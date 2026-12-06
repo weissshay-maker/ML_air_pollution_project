@@ -73,7 +73,9 @@ print(summary)
 
 The summary reports the expected number of high-pollution days for predictable days, the number of predictable days, the number of missing days, and whether the whole year was predictable. The expected count is missing if no day is predictable. The daily table includes the probability and availability for each calendar day. The location in the example is illustrative and is not a validated recommendation.
 
-To check the exported validation predictions with a separately loaded model and the original raw readings, run:
+We checked the complete path: **half-hour readings → features → reloaded model → probabilities**. Matching the original validation probabilities shows that the saved inference code reproduces the existing model’s predictions on those cases.
+
+To repeat this check, run:
 
 ```sh
 uv run --locked python verify_inference.py
