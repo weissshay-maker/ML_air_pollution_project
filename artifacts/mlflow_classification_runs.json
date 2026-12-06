@@ -1,0 +1,463 @@
+{
+  "experiment": "daily_pm25_classification_checkpoint",
+  "description": "Selected latest classification baseline, CV, external validation, sigmoid and diagnostic runs. Test results and later exploratory experiments are in the notebook, not these MLflow runs.",
+  "runs": [
+    {
+      "run_uuid": "46d508388e9e4038a3eae46532259ff8",
+      "name": "Nearest station",
+      "status": "FINISHED",
+      "start_time": 1796497978760,
+      "end_time": 1796497978789,
+      "parameters": {
+        "minimum_half_hour_readings": "36",
+        "settings": "nearest station threshold rule",
+        "split_seed": "42",
+        "threshold_ug_m3": "25.0",
+        "training_station_count": "30"
+      },
+      "metrics": {
+        "daily_average_precision": 0.4944227088427626,
+        "daily_brier_score": 0.12227674190382729,
+        "equal_station_mae_days": 24.46238095238095,
+        "station_year_mae_days": 25.274509803921568
+      }
+    },
+    {
+      "run_uuid": "6dea1cb04be449f18f6574d0c1dacc79",
+      "name": "Training prevalence",
+      "status": "FINISHED",
+      "start_time": 1796497978802,
+      "end_time": 1796497978818,
+      "parameters": {
+        "minimum_half_hour_readings": "36",
+        "settings": "{'memory': None, 'steps': [('model', DummyClassifier())], 'transform_input': None, 'verbose': False, 'model': DummyClassifier(), 'model__constant': None, 'model__random_state': None, 'model__strategy': 'prior'}",
+        "split_seed": "42",
+        "threshold_ug_m3": "25.0",
+        "training_station_count": "30"
+      },
+      "metrics": {
+        "daily_average_precision": 0.18842001962708538,
+        "daily_brier_score": 0.15303769543536822,
+        "equal_station_mae_days": 26.85623608072109,
+        "station_year_mae_days": 26.914467148150113
+      }
+    },
+    {
+      "run_uuid": "ceff536e07074ca1a44db4e0922022b1",
+      "name": "Logistic regression",
+      "status": "FINISHED",
+      "start_time": 1796497978829,
+      "end_time": 1796497978844,
+      "parameters": {
+        "minimum_half_hour_readings": "36",
+        "settings": "{'memory': None, 'steps': [('impute', SimpleImputer(keep_empty_features=True, strategy='median')), ('scale', StandardScaler()), ('model', LogisticRegression(max_iter=2000, random_state=42))], 'transform_input': None, 'verbose': False, 'impute': SimpleImputer(keep_empty_features=True, strategy='median'), 'scale': StandardScaler(), 'model': LogisticRegression(max_iter=2000, random_state=42), 'impute__add_indicator': False, 'impute__copy': True, 'impute__fill_value': None, 'impute__keep_empty_features': True, 'impute__missing_values': nan, 'impute__strategy': 'median', 'scale__copy': True, 'scale__with_mean': True, 'scale__with_std': True, 'model__C': 1.0, 'model__class_weight': None, 'model__dual': False, 'model__fit_intercept': True, 'model__intercept_scaling': 1, 'model__l1_ratio': 0.0, 'model__max_iter': 2000, 'model__n_jobs': None, 'model__penalty': 'deprecated', 'model__random_state': 42, 'model__solver': 'lbfgs', 'model__tol': 0.0001, 'model__verbose': 0, 'model__warm_start': False}",
+        "split_seed": "42",
+        "threshold_ug_m3": "25.0",
+        "training_station_count": "30"
+      },
+      "metrics": {
+        "daily_average_precision": 0.7410898838170397,
+        "daily_brier_score": 0.08715941367120689,
+        "equal_station_mae_days": 24.19181214081595,
+        "station_year_mae_days": 23.428686742600696
+      }
+    },
+    {
+      "run_uuid": "5648ddc2b3ba4967b264255d0ef2aa41",
+      "name": "Random Forest",
+      "status": "FINISHED",
+      "start_time": 1796497978854,
+      "end_time": 1796497978869,
+      "parameters": {
+        "minimum_half_hour_readings": "36",
+        "settings": "{'memory': None, 'steps': [('impute', SimpleImputer(keep_empty_features=True, strategy='median')), ('model', RandomForestClassifier(n_jobs=-1, random_state=42))], 'transform_input': None, 'verbose': False, 'impute': SimpleImputer(keep_empty_features=True, strategy='median'), 'model': RandomForestClassifier(n_jobs=-1, random_state=42), 'impute__add_indicator': False, 'impute__copy': True, 'impute__fill_value': None, 'impute__keep_empty_features': True, 'impute__missing_values': nan, 'impute__strategy': 'median', 'model__bootstrap': True, 'model__ccp_alpha': 0.0, 'model__class_weight': None, 'model__criterion': 'gini', 'model__max_depth': None, 'model__max_features': 'sqrt', 'model__max_leaf_nodes': None, 'model__max_samples': None, 'model__min_impurity_decrease': 0.0, 'model__min_samples_leaf': 1, 'model__min_samples_split': 2, 'model__min_weight_fraction_leaf': 0.0, 'model__monotonic_cst': None, 'model__n_estimators': 100, 'model__n_jobs': -1, 'model__oob_score': False, 'model__random_state': 42, 'model__verbose': 0, 'model__warm_start': False}",
+        "split_seed": "42",
+        "threshold_ug_m3": "25.0",
+        "training_station_count": "30"
+      },
+      "metrics": {
+        "daily_average_precision": 0.7527856496305259,
+        "daily_brier_score": 0.08338048413477264,
+        "equal_station_mae_days": 22.081070238095243,
+        "station_year_mae_days": 22.524901960784312
+      }
+    },
+    {
+      "run_uuid": "9d957f243fd44f6bae284795dae769b5",
+      "name": "Gradient boosting",
+      "status": "FINISHED",
+      "start_time": 1796497978878,
+      "end_time": 1796497978901,
+      "parameters": {
+        "early_stopping_best_iteration": "35",
+        "early_stopping_fit_stations": "24",
+        "early_stopping_max_iter": "2000",
+        "early_stopping_validation_stations": "6",
+        "minimum_half_hour_readings": "36",
+        "settings": "{'memory': None, 'steps': [('impute', SimpleImputer(keep_empty_features=True, strategy='median')), ('model', HistGradientBoostingClassifier(early_stopping=False, max_iter=np.int64(35),\n                               random_state=42))], 'transform_input': None, 'verbose': False, 'impute': SimpleImputer(keep_empty_features=True, strategy='median'), 'model': HistGradientBoostingClassifier(early_stopping=False, max_iter=np.int64(35),\n                               random_state=42), 'impute__add_indicator': False, 'impute__copy': True, 'impute__fill_value': None, 'impute__keep_empty_features': True, 'impute__missing_values': nan, 'impute__strategy': 'median', 'model__categorical_features': 'from_dtype', 'model__class_weight': None, 'model__early_stopping': False, 'model__interaction_cst': None, 'model__l2_regularization': 0.0, 'model__learning_rate': 0.1, 'model__loss': 'log_loss', 'model__max_bins': 255, 'model__max_depth': None, 'model__max_features': 1.0, 'model__max_iter': np.int64(35), 'model__max_leaf_nodes': 31, 'model__min_samples_leaf': 20, 'model__monotonic_cst': None, 'model__n_iter_no_change': 10, 'model__random_state': 42, 'model__scoring': 'loss', 'model__tol': 1e-07, 'model__validation_fraction': 0.1, 'model__verbose': 0, 'model__warm_start': False}",
+        "split_seed": "42",
+        "threshold_ug_m3": "25.0",
+        "training_station_count": "30"
+      },
+      "metrics": {
+        "daily_average_precision": 0.7536710748494538,
+        "daily_brier_score": 0.0843120440789751,
+        "early_stopping_best_log_loss": 0.22068167439312514,
+        "early_stopping_elapsed_seconds": 1.223700875416398,
+        "early_stopping_iterations_run": 45.0,
+        "equal_station_mae_days": 21.884886073992504,
+        "station_year_mae_days": 22.147932444857723
+      }
+    },
+    {
+      "run_uuid": "e313f151e1de40909c2cef96f4724a14",
+      "name": "Logistic regression CV 1",
+      "status": "FINISHED",
+      "start_time": 1796500057167,
+      "end_time": 1796500057185,
+      "parameters": {
+        "boosting_diagnostics": "[]",
+        "cv_folds": "3",
+        "fold_assignments": "[{'station': 'AFULA', 'scoring_fold': 1}, {'station': 'EFRATA', 'scoring_fold': 1}, {'station': 'GEDERA', 'scoring_fold': 1}, {'station': 'HOLON', 'scoring_fold': 1}, {'station': 'KFAR_MASARIK', 'scoring_fold': 1}, {'station': 'KIRYAT_BINYAMIN', 'scoring_fold': 1}, {'station': 'NIR_ISRAEL', 'scoring_fold': 1}, {'station': 'PARK_HACARMEL', 'scoring_fold': 1}, {'station': 'ROVA_TV', 'scoring_fold': 1}, {'station': 'SDEROT', 'scoring_fold': 1}, {'station': 'AHUZA_G', 'scoring_fold': 2}, {'station': 'ANTOKOLSKY', 'scoring_fold': 2}, {'station': 'ASHKELON_SOUTH', 'scoring_fold': 2}, {'station': 'BARKAI', 'scoring_fold': 2}, {'station': 'BEER_SHEVA', 'scoring_fold': 2}, {'station': 'HEFZIBA', 'scoring_fold': 2}, {'station': 'IGUD', 'scoring_fold': 2}, {'station': 'KIRYAT_BIALIK', 'scoring_fold': 2}, {'station': 'NESHER', 'scoring_fold': 2}, {'station': 'RAANANA', 'scoring_fold': 2}, {'station': 'BEGIN', 'scoring_fold': 3}, {'station': 'BNEI_ATAROT', 'scoring_fold': 3}, {'station': 'GVARAAM', 'scoring_fold': 3}, {'station': 'IRONID', 'scoring_fold': 3}, {'station': 'KIRYAT_MALAHI', 'scoring_fold': 3}, {'station': 'KVISH4', 'scoring_fold': 3}, {'station': 'NAVE_SHANAAN', 'scoring_fold': 3}, {'station': 'NEOT_HAKIKAR', 'scoring_fold': 3}, {'station': 'RISHON_LEZION', 'scoring_fold': 3}, {'station': 'YEFET_YAFO', 'scoring_fold': 3}]",
+        "model_family": "Logistic regression",
+        "parameters": "{'C': 1.0}",
+        "split_seed": "42",
+        "stage": "station_aware_cv"
+      },
+      "metrics": {
+        "cv_equal_station_mae_days": 21.565971201244164,
+        "elapsed_seconds": 0.1596920406445861,
+        "improvement_over_defaults_days": 0.0
+      }
+    },
+    {
+      "run_uuid": "d2e82ac4baa94f388ed4eac8cb8a63c7",
+      "name": "Logistic regression CV 2",
+      "status": "FINISHED",
+      "start_time": 1796500057342,
+      "end_time": 1796500057359,
+      "parameters": {
+        "boosting_diagnostics": "[]",
+        "cv_folds": "3",
+        "fold_assignments": "[{'station': 'AFULA', 'scoring_fold': 1}, {'station': 'EFRATA', 'scoring_fold': 1}, {'station': 'GEDERA', 'scoring_fold': 1}, {'station': 'HOLON', 'scoring_fold': 1}, {'station': 'KFAR_MASARIK', 'scoring_fold': 1}, {'station': 'KIRYAT_BINYAMIN', 'scoring_fold': 1}, {'station': 'NIR_ISRAEL', 'scoring_fold': 1}, {'station': 'PARK_HACARMEL', 'scoring_fold': 1}, {'station': 'ROVA_TV', 'scoring_fold': 1}, {'station': 'SDEROT', 'scoring_fold': 1}, {'station': 'AHUZA_G', 'scoring_fold': 2}, {'station': 'ANTOKOLSKY', 'scoring_fold': 2}, {'station': 'ASHKELON_SOUTH', 'scoring_fold': 2}, {'station': 'BARKAI', 'scoring_fold': 2}, {'station': 'BEER_SHEVA', 'scoring_fold': 2}, {'station': 'HEFZIBA', 'scoring_fold': 2}, {'station': 'IGUD', 'scoring_fold': 2}, {'station': 'KIRYAT_BIALIK', 'scoring_fold': 2}, {'station': 'NESHER', 'scoring_fold': 2}, {'station': 'RAANANA', 'scoring_fold': 2}, {'station': 'BEGIN', 'scoring_fold': 3}, {'station': 'BNEI_ATAROT', 'scoring_fold': 3}, {'station': 'GVARAAM', 'scoring_fold': 3}, {'station': 'IRONID', 'scoring_fold': 3}, {'station': 'KIRYAT_MALAHI', 'scoring_fold': 3}, {'station': 'KVISH4', 'scoring_fold': 3}, {'station': 'NAVE_SHANAAN', 'scoring_fold': 3}, {'station': 'NEOT_HAKIKAR', 'scoring_fold': 3}, {'station': 'RISHON_LEZION', 'scoring_fold': 3}, {'station': 'YEFET_YAFO', 'scoring_fold': 3}]",
+        "model_family": "Logistic regression",
+        "parameters": "{'C': 0.1}",
+        "split_seed": "42",
+        "stage": "station_aware_cv"
+      },
+      "metrics": {
+        "cv_equal_station_mae_days": 21.430342976109078,
+        "elapsed_seconds": 0.15370658319443464,
+        "improvement_over_defaults_days": 0.1356282251350862
+      }
+    },
+    {
+      "run_uuid": "0a12726a98274a23bd011ac73a10e76f",
+      "name": "Logistic regression CV 3",
+      "status": "FINISHED",
+      "start_time": 1796500057517,
+      "end_time": 1796500057536,
+      "parameters": {
+        "boosting_diagnostics": "[]",
+        "cv_folds": "3",
+        "fold_assignments": "[{'station': 'AFULA', 'scoring_fold': 1}, {'station': 'EFRATA', 'scoring_fold': 1}, {'station': 'GEDERA', 'scoring_fold': 1}, {'station': 'HOLON', 'scoring_fold': 1}, {'station': 'KFAR_MASARIK', 'scoring_fold': 1}, {'station': 'KIRYAT_BINYAMIN', 'scoring_fold': 1}, {'station': 'NIR_ISRAEL', 'scoring_fold': 1}, {'station': 'PARK_HACARMEL', 'scoring_fold': 1}, {'station': 'ROVA_TV', 'scoring_fold': 1}, {'station': 'SDEROT', 'scoring_fold': 1}, {'station': 'AHUZA_G', 'scoring_fold': 2}, {'station': 'ANTOKOLSKY', 'scoring_fold': 2}, {'station': 'ASHKELON_SOUTH', 'scoring_fold': 2}, {'station': 'BARKAI', 'scoring_fold': 2}, {'station': 'BEER_SHEVA', 'scoring_fold': 2}, {'station': 'HEFZIBA', 'scoring_fold': 2}, {'station': 'IGUD', 'scoring_fold': 2}, {'station': 'KIRYAT_BIALIK', 'scoring_fold': 2}, {'station': 'NESHER', 'scoring_fold': 2}, {'station': 'RAANANA', 'scoring_fold': 2}, {'station': 'BEGIN', 'scoring_fold': 3}, {'station': 'BNEI_ATAROT', 'scoring_fold': 3}, {'station': 'GVARAAM', 'scoring_fold': 3}, {'station': 'IRONID', 'scoring_fold': 3}, {'station': 'KIRYAT_MALAHI', 'scoring_fold': 3}, {'station': 'KVISH4', 'scoring_fold': 3}, {'station': 'NAVE_SHANAAN', 'scoring_fold': 3}, {'station': 'NEOT_HAKIKAR', 'scoring_fold': 3}, {'station': 'RISHON_LEZION', 'scoring_fold': 3}, {'station': 'YEFET_YAFO', 'scoring_fold': 3}]",
+        "model_family": "Logistic regression",
+        "parameters": "{'C': 10.0}",
+        "split_seed": "42",
+        "stage": "station_aware_cv"
+      },
+      "metrics": {
+        "cv_equal_station_mae_days": 21.581970712917634,
+        "elapsed_seconds": 0.15541295800358057,
+        "improvement_over_defaults_days": -0.01599951167347058
+      }
+    },
+    {
+      "run_uuid": "a877cdd7ae82400fb80713ea5e8c8a42",
+      "name": "Random Forest CV 1",
+      "status": "FINISHED",
+      "start_time": 1796500059504,
+      "end_time": 1796500059522,
+      "parameters": {
+        "boosting_diagnostics": "[]",
+        "cv_folds": "3",
+        "fold_assignments": "[{'station': 'AFULA', 'scoring_fold': 1}, {'station': 'EFRATA', 'scoring_fold': 1}, {'station': 'GEDERA', 'scoring_fold': 1}, {'station': 'HOLON', 'scoring_fold': 1}, {'station': 'KFAR_MASARIK', 'scoring_fold': 1}, {'station': 'KIRYAT_BINYAMIN', 'scoring_fold': 1}, {'station': 'NIR_ISRAEL', 'scoring_fold': 1}, {'station': 'PARK_HACARMEL', 'scoring_fold': 1}, {'station': 'ROVA_TV', 'scoring_fold': 1}, {'station': 'SDEROT', 'scoring_fold': 1}, {'station': 'AHUZA_G', 'scoring_fold': 2}, {'station': 'ANTOKOLSKY', 'scoring_fold': 2}, {'station': 'ASHKELON_SOUTH', 'scoring_fold': 2}, {'station': 'BARKAI', 'scoring_fold': 2}, {'station': 'BEER_SHEVA', 'scoring_fold': 2}, {'station': 'HEFZIBA', 'scoring_fold': 2}, {'station': 'IGUD', 'scoring_fold': 2}, {'station': 'KIRYAT_BIALIK', 'scoring_fold': 2}, {'station': 'NESHER', 'scoring_fold': 2}, {'station': 'RAANANA', 'scoring_fold': 2}, {'station': 'BEGIN', 'scoring_fold': 3}, {'station': 'BNEI_ATAROT', 'scoring_fold': 3}, {'station': 'GVARAAM', 'scoring_fold': 3}, {'station': 'IRONID', 'scoring_fold': 3}, {'station': 'KIRYAT_MALAHI', 'scoring_fold': 3}, {'station': 'KVISH4', 'scoring_fold': 3}, {'station': 'NAVE_SHANAAN', 'scoring_fold': 3}, {'station': 'NEOT_HAKIKAR', 'scoring_fold': 3}, {'station': 'RISHON_LEZION', 'scoring_fold': 3}, {'station': 'YEFET_YAFO', 'scoring_fold': 3}]",
+        "model_family": "Random Forest",
+        "parameters": "{'max_depth': None, 'min_samples_leaf': 1}",
+        "split_seed": "42",
+        "stage": "station_aware_cv"
+      },
+      "metrics": {
+        "cv_equal_station_mae_days": 23.01488452380952,
+        "elapsed_seconds": 1.9622911671176553,
+        "improvement_over_defaults_days": 0.0
+      }
+    },
+    {
+      "run_uuid": "53231c50958945e988847af2b4c8860b",
+      "name": "Random Forest CV 2",
+      "status": "FINISHED",
+      "start_time": 1796500061352,
+      "end_time": 1796500061368,
+      "parameters": {
+        "boosting_diagnostics": "[]",
+        "cv_folds": "3",
+        "fold_assignments": "[{'station': 'AFULA', 'scoring_fold': 1}, {'station': 'EFRATA', 'scoring_fold': 1}, {'station': 'GEDERA', 'scoring_fold': 1}, {'station': 'HOLON', 'scoring_fold': 1}, {'station': 'KFAR_MASARIK', 'scoring_fold': 1}, {'station': 'KIRYAT_BINYAMIN', 'scoring_fold': 1}, {'station': 'NIR_ISRAEL', 'scoring_fold': 1}, {'station': 'PARK_HACARMEL', 'scoring_fold': 1}, {'station': 'ROVA_TV', 'scoring_fold': 1}, {'station': 'SDEROT', 'scoring_fold': 1}, {'station': 'AHUZA_G', 'scoring_fold': 2}, {'station': 'ANTOKOLSKY', 'scoring_fold': 2}, {'station': 'ASHKELON_SOUTH', 'scoring_fold': 2}, {'station': 'BARKAI', 'scoring_fold': 2}, {'station': 'BEER_SHEVA', 'scoring_fold': 2}, {'station': 'HEFZIBA', 'scoring_fold': 2}, {'station': 'IGUD', 'scoring_fold': 2}, {'station': 'KIRYAT_BIALIK', 'scoring_fold': 2}, {'station': 'NESHER', 'scoring_fold': 2}, {'station': 'RAANANA', 'scoring_fold': 2}, {'station': 'BEGIN', 'scoring_fold': 3}, {'station': 'BNEI_ATAROT', 'scoring_fold': 3}, {'station': 'GVARAAM', 'scoring_fold': 3}, {'station': 'IRONID', 'scoring_fold': 3}, {'station': 'KIRYAT_MALAHI', 'scoring_fold': 3}, {'station': 'KVISH4', 'scoring_fold': 3}, {'station': 'NAVE_SHANAAN', 'scoring_fold': 3}, {'station': 'NEOT_HAKIKAR', 'scoring_fold': 3}, {'station': 'RISHON_LEZION', 'scoring_fold': 3}, {'station': 'YEFET_YAFO', 'scoring_fold': 3}]",
+        "model_family": "Random Forest",
+        "parameters": "{'max_depth': None, 'min_samples_leaf': 5}",
+        "split_seed": "42",
+        "stage": "station_aware_cv"
+      },
+      "metrics": {
+        "cv_equal_station_mae_days": 22.73595276796594,
+        "elapsed_seconds": 1.8278656657785177,
+        "improvement_over_defaults_days": 0.27893175584357977
+      }
+    },
+    {
+      "run_uuid": "0aad2ff1bba845d3889ca59d53d50091",
+      "name": "Random Forest CV 3",
+      "status": "FINISHED",
+      "start_time": 1796500062881,
+      "end_time": 1796500062898,
+      "parameters": {
+        "boosting_diagnostics": "[]",
+        "cv_folds": "3",
+        "fold_assignments": "[{'station': 'AFULA', 'scoring_fold': 1}, {'station': 'EFRATA', 'scoring_fold': 1}, {'station': 'GEDERA', 'scoring_fold': 1}, {'station': 'HOLON', 'scoring_fold': 1}, {'station': 'KFAR_MASARIK', 'scoring_fold': 1}, {'station': 'KIRYAT_BINYAMIN', 'scoring_fold': 1}, {'station': 'NIR_ISRAEL', 'scoring_fold': 1}, {'station': 'PARK_HACARMEL', 'scoring_fold': 1}, {'station': 'ROVA_TV', 'scoring_fold': 1}, {'station': 'SDEROT', 'scoring_fold': 1}, {'station': 'AHUZA_G', 'scoring_fold': 2}, {'station': 'ANTOKOLSKY', 'scoring_fold': 2}, {'station': 'ASHKELON_SOUTH', 'scoring_fold': 2}, {'station': 'BARKAI', 'scoring_fold': 2}, {'station': 'BEER_SHEVA', 'scoring_fold': 2}, {'station': 'HEFZIBA', 'scoring_fold': 2}, {'station': 'IGUD', 'scoring_fold': 2}, {'station': 'KIRYAT_BIALIK', 'scoring_fold': 2}, {'station': 'NESHER', 'scoring_fold': 2}, {'station': 'RAANANA', 'scoring_fold': 2}, {'station': 'BEGIN', 'scoring_fold': 3}, {'station': 'BNEI_ATAROT', 'scoring_fold': 3}, {'station': 'GVARAAM', 'scoring_fold': 3}, {'station': 'IRONID', 'scoring_fold': 3}, {'station': 'KIRYAT_MALAHI', 'scoring_fold': 3}, {'station': 'KVISH4', 'scoring_fold': 3}, {'station': 'NAVE_SHANAAN', 'scoring_fold': 3}, {'station': 'NEOT_HAKIKAR', 'scoring_fold': 3}, {'station': 'RISHON_LEZION', 'scoring_fold': 3}, {'station': 'YEFET_YAFO', 'scoring_fold': 3}]",
+        "model_family": "Random Forest",
+        "parameters": "{'max_depth': 10, 'min_samples_leaf': 1}",
+        "split_seed": "42",
+        "stage": "station_aware_cv"
+      },
+      "metrics": {
+        "cv_equal_station_mae_days": 22.38355070038191,
+        "elapsed_seconds": 1.5095657920464873,
+        "improvement_over_defaults_days": 0.6313338234276102
+      }
+    },
+    {
+      "run_uuid": "95d121f7650f4224a9fb791da1774401",
+      "name": "Random Forest CV 4",
+      "status": "FINISHED",
+      "start_time": 1796500064414,
+      "end_time": 1796500064431,
+      "parameters": {
+        "boosting_diagnostics": "[]",
+        "cv_folds": "3",
+        "fold_assignments": "[{'station': 'AFULA', 'scoring_fold': 1}, {'station': 'EFRATA', 'scoring_fold': 1}, {'station': 'GEDERA', 'scoring_fold': 1}, {'station': 'HOLON', 'scoring_fold': 1}, {'station': 'KFAR_MASARIK', 'scoring_fold': 1}, {'station': 'KIRYAT_BINYAMIN', 'scoring_fold': 1}, {'station': 'NIR_ISRAEL', 'scoring_fold': 1}, {'station': 'PARK_HACARMEL', 'scoring_fold': 1}, {'station': 'ROVA_TV', 'scoring_fold': 1}, {'station': 'SDEROT', 'scoring_fold': 1}, {'station': 'AHUZA_G', 'scoring_fold': 2}, {'station': 'ANTOKOLSKY', 'scoring_fold': 2}, {'station': 'ASHKELON_SOUTH', 'scoring_fold': 2}, {'station': 'BARKAI', 'scoring_fold': 2}, {'station': 'BEER_SHEVA', 'scoring_fold': 2}, {'station': 'HEFZIBA', 'scoring_fold': 2}, {'station': 'IGUD', 'scoring_fold': 2}, {'station': 'KIRYAT_BIALIK', 'scoring_fold': 2}, {'station': 'NESHER', 'scoring_fold': 2}, {'station': 'RAANANA', 'scoring_fold': 2}, {'station': 'BEGIN', 'scoring_fold': 3}, {'station': 'BNEI_ATAROT', 'scoring_fold': 3}, {'station': 'GVARAAM', 'scoring_fold': 3}, {'station': 'IRONID', 'scoring_fold': 3}, {'station': 'KIRYAT_MALAHI', 'scoring_fold': 3}, {'station': 'KVISH4', 'scoring_fold': 3}, {'station': 'NAVE_SHANAAN', 'scoring_fold': 3}, {'station': 'NEOT_HAKIKAR', 'scoring_fold': 3}, {'station': 'RISHON_LEZION', 'scoring_fold': 3}, {'station': 'YEFET_YAFO', 'scoring_fold': 3}]",
+        "model_family": "Random Forest",
+        "parameters": "{'max_depth': 10, 'min_samples_leaf': 5}",
+        "split_seed": "42",
+        "stage": "station_aware_cv"
+      },
+      "metrics": {
+        "cv_equal_station_mae_days": 22.137946009006768,
+        "elapsed_seconds": 1.5134891672059894,
+        "improvement_over_defaults_days": 0.8769385148027524
+      }
+    },
+    {
+      "run_uuid": "8f0e7bbe33ea446684652470cfd1b055",
+      "name": "Gradient boosting CV 1",
+      "status": "FINISHED",
+      "start_time": 1796500071171,
+      "end_time": 1796500071189,
+      "parameters": {
+        "boosting_diagnostics": "[{'fold': 1, 'iterations_run': 42, 'best_iteration': 32, 'best_log_loss': np.float64(0.24689557116891805), 'elapsed_seconds': 1.0455440413206816, 'hit_iteration_limit': False}, {'fold': 2, 'iterations_run': 58, 'best_iteration': 48, 'best_log_loss': np.float64(0.2035323955804492), 'elapsed_seconds': 1.424136457964778, 'hit_iteration_limit': False}, {'fold': 3, 'iterations_run': 49, 'best_iteration': 39, 'best_log_loss': np.float64(0.1977687870549082), 'elapsed_seconds': 1.2135855834931135, 'hit_iteration_limit': False}]",
+        "cv_folds": "3",
+        "fold_assignments": "[{'station': 'AFULA', 'scoring_fold': 1}, {'station': 'EFRATA', 'scoring_fold': 1}, {'station': 'GEDERA', 'scoring_fold': 1}, {'station': 'HOLON', 'scoring_fold': 1}, {'station': 'KFAR_MASARIK', 'scoring_fold': 1}, {'station': 'KIRYAT_BINYAMIN', 'scoring_fold': 1}, {'station': 'NIR_ISRAEL', 'scoring_fold': 1}, {'station': 'PARK_HACARMEL', 'scoring_fold': 1}, {'station': 'ROVA_TV', 'scoring_fold': 1}, {'station': 'SDEROT', 'scoring_fold': 1}, {'station': 'AHUZA_G', 'scoring_fold': 2}, {'station': 'ANTOKOLSKY', 'scoring_fold': 2}, {'station': 'ASHKELON_SOUTH', 'scoring_fold': 2}, {'station': 'BARKAI', 'scoring_fold': 2}, {'station': 'BEER_SHEVA', 'scoring_fold': 2}, {'station': 'HEFZIBA', 'scoring_fold': 2}, {'station': 'IGUD', 'scoring_fold': 2}, {'station': 'KIRYAT_BIALIK', 'scoring_fold': 2}, {'station': 'NESHER', 'scoring_fold': 2}, {'station': 'RAANANA', 'scoring_fold': 2}, {'station': 'BEGIN', 'scoring_fold': 3}, {'station': 'BNEI_ATAROT', 'scoring_fold': 3}, {'station': 'GVARAAM', 'scoring_fold': 3}, {'station': 'IRONID', 'scoring_fold': 3}, {'station': 'KIRYAT_MALAHI', 'scoring_fold': 3}, {'station': 'KVISH4', 'scoring_fold': 3}, {'station': 'NAVE_SHANAAN', 'scoring_fold': 3}, {'station': 'NEOT_HAKIKAR', 'scoring_fold': 3}, {'station': 'RISHON_LEZION', 'scoring_fold': 3}, {'station': 'YEFET_YAFO', 'scoring_fold': 3}]",
+        "model_family": "Gradient boosting",
+        "parameters": "{'learning_rate': 0.1, 'max_leaf_nodes': 31}",
+        "split_seed": "42",
+        "stage": "station_aware_cv"
+      },
+      "metrics": {
+        "cv_equal_station_mae_days": 22.325989602877236,
+        "elapsed_seconds": 6.733860165812075,
+        "improvement_over_defaults_days": 0.0
+      }
+    },
+    {
+      "run_uuid": "4c143e39727a41a88b9935a1050c76cd",
+      "name": "Gradient boosting CV 2",
+      "status": "FINISHED",
+      "start_time": 1796500074753,
+      "end_time": 1796500074769,
+      "parameters": {
+        "boosting_diagnostics": "[{'fold': 1, 'iterations_run': 46, 'best_iteration': 36, 'best_log_loss': np.float64(0.24334780096396738), 'elapsed_seconds': 0.5800052080303431, 'hit_iteration_limit': False}, {'fold': 2, 'iterations_run': 50, 'best_iteration': 40, 'best_log_loss': np.float64(0.2021240698853531), 'elapsed_seconds': 0.6253616670146585, 'hit_iteration_limit': False}, {'fold': 3, 'iterations_run': 55, 'best_iteration': 45, 'best_log_loss': np.float64(0.19453253844630725), 'elapsed_seconds': 0.7200700826942921, 'hit_iteration_limit': False}]",
+        "cv_folds": "3",
+        "fold_assignments": "[{'station': 'AFULA', 'scoring_fold': 1}, {'station': 'EFRATA', 'scoring_fold': 1}, {'station': 'GEDERA', 'scoring_fold': 1}, {'station': 'HOLON', 'scoring_fold': 1}, {'station': 'KFAR_MASARIK', 'scoring_fold': 1}, {'station': 'KIRYAT_BINYAMIN', 'scoring_fold': 1}, {'station': 'NIR_ISRAEL', 'scoring_fold': 1}, {'station': 'PARK_HACARMEL', 'scoring_fold': 1}, {'station': 'ROVA_TV', 'scoring_fold': 1}, {'station': 'SDEROT', 'scoring_fold': 1}, {'station': 'AHUZA_G', 'scoring_fold': 2}, {'station': 'ANTOKOLSKY', 'scoring_fold': 2}, {'station': 'ASHKELON_SOUTH', 'scoring_fold': 2}, {'station': 'BARKAI', 'scoring_fold': 2}, {'station': 'BEER_SHEVA', 'scoring_fold': 2}, {'station': 'HEFZIBA', 'scoring_fold': 2}, {'station': 'IGUD', 'scoring_fold': 2}, {'station': 'KIRYAT_BIALIK', 'scoring_fold': 2}, {'station': 'NESHER', 'scoring_fold': 2}, {'station': 'RAANANA', 'scoring_fold': 2}, {'station': 'BEGIN', 'scoring_fold': 3}, {'station': 'BNEI_ATAROT', 'scoring_fold': 3}, {'station': 'GVARAAM', 'scoring_fold': 3}, {'station': 'IRONID', 'scoring_fold': 3}, {'station': 'KIRYAT_MALAHI', 'scoring_fold': 3}, {'station': 'KVISH4', 'scoring_fold': 3}, {'station': 'NAVE_SHANAAN', 'scoring_fold': 3}, {'station': 'NEOT_HAKIKAR', 'scoring_fold': 3}, {'station': 'RISHON_LEZION', 'scoring_fold': 3}, {'station': 'YEFET_YAFO', 'scoring_fold': 3}]",
+        "model_family": "Gradient boosting",
+        "parameters": "{'learning_rate': 0.1, 'max_leaf_nodes': 15}",
+        "split_seed": "42",
+        "stage": "station_aware_cv"
+      },
+      "metrics": {
+        "cv_equal_station_mae_days": 22.089219923438584,
+        "elapsed_seconds": 3.5614703753963113,
+        "improvement_over_defaults_days": 0.2367696794386518
+      }
+    },
+    {
+      "run_uuid": "ffe97346cd4f4b84b761ac1c227c6e21",
+      "name": "Gradient boosting CV 3",
+      "status": "FINISHED",
+      "start_time": 1796500087608,
+      "end_time": 1796500087625,
+      "parameters": {
+        "boosting_diagnostics": "[{'fold': 1, 'iterations_run': 69, 'best_iteration': 59, 'best_log_loss': np.float64(0.24285214115616552), 'elapsed_seconds': 1.7315742084756494, 'hit_iteration_limit': False}, {'fold': 2, 'iterations_run': 113, 'best_iteration': 103, 'best_log_loss': np.float64(0.2017530452003026), 'elapsed_seconds': 2.7852722499519587, 'hit_iteration_limit': False}, {'fold': 3, 'iterations_run': 89, 'best_iteration': 79, 'best_log_loss': np.float64(0.19691169279555637), 'elapsed_seconds': 2.237213999964297, 'hit_iteration_limit': False}]",
+        "cv_folds": "3",
+        "fold_assignments": "[{'station': 'AFULA', 'scoring_fold': 1}, {'station': 'EFRATA', 'scoring_fold': 1}, {'station': 'GEDERA', 'scoring_fold': 1}, {'station': 'HOLON', 'scoring_fold': 1}, {'station': 'KFAR_MASARIK', 'scoring_fold': 1}, {'station': 'KIRYAT_BINYAMIN', 'scoring_fold': 1}, {'station': 'NIR_ISRAEL', 'scoring_fold': 1}, {'station': 'PARK_HACARMEL', 'scoring_fold': 1}, {'station': 'ROVA_TV', 'scoring_fold': 1}, {'station': 'SDEROT', 'scoring_fold': 1}, {'station': 'AHUZA_G', 'scoring_fold': 2}, {'station': 'ANTOKOLSKY', 'scoring_fold': 2}, {'station': 'ASHKELON_SOUTH', 'scoring_fold': 2}, {'station': 'BARKAI', 'scoring_fold': 2}, {'station': 'BEER_SHEVA', 'scoring_fold': 2}, {'station': 'HEFZIBA', 'scoring_fold': 2}, {'station': 'IGUD', 'scoring_fold': 2}, {'station': 'KIRYAT_BIALIK', 'scoring_fold': 2}, {'station': 'NESHER', 'scoring_fold': 2}, {'station': 'RAANANA', 'scoring_fold': 2}, {'station': 'BEGIN', 'scoring_fold': 3}, {'station': 'BNEI_ATAROT', 'scoring_fold': 3}, {'station': 'GVARAAM', 'scoring_fold': 3}, {'station': 'IRONID', 'scoring_fold': 3}, {'station': 'KIRYAT_MALAHI', 'scoring_fold': 3}, {'station': 'KVISH4', 'scoring_fold': 3}, {'station': 'NAVE_SHANAAN', 'scoring_fold': 3}, {'station': 'NEOT_HAKIKAR', 'scoring_fold': 3}, {'station': 'RISHON_LEZION', 'scoring_fold': 3}, {'station': 'YEFET_YAFO', 'scoring_fold': 3}]",
+        "model_family": "Gradient boosting",
+        "parameters": "{'learning_rate': 0.05, 'max_leaf_nodes': 31}",
+        "split_seed": "42",
+        "stage": "station_aware_cv"
+      },
+      "metrics": {
+        "cv_equal_station_mae_days": 22.211596719688266,
+        "elapsed_seconds": 12.835930292494595,
+        "improvement_over_defaults_days": 0.11439288318896956
+      }
+    },
+    {
+      "run_uuid": "f1c0bdac7f794552adaaa494fa561d16",
+      "name": "Gradient boosting CV 4",
+      "status": "FINISHED",
+      "start_time": 1796500094493,
+      "end_time": 1796500094509,
+      "parameters": {
+        "boosting_diagnostics": "[{'fold': 1, 'iterations_run': 85, 'best_iteration': 75, 'best_log_loss': np.float64(0.24155981807098717), 'elapsed_seconds': 1.043118292465806, 'hit_iteration_limit': False}, {'fold': 2, 'iterations_run': 115, 'best_iteration': 105, 'best_log_loss': np.float64(0.20022613422136942), 'elapsed_seconds': 1.4103822093456984, 'hit_iteration_limit': False}, {'fold': 3, 'iterations_run': 93, 'best_iteration': 83, 'best_log_loss': np.float64(0.1965898981927991), 'elapsed_seconds': 1.1405488327145576, 'hit_iteration_limit': False}]",
+        "cv_folds": "3",
+        "fold_assignments": "[{'station': 'AFULA', 'scoring_fold': 1}, {'station': 'EFRATA', 'scoring_fold': 1}, {'station': 'GEDERA', 'scoring_fold': 1}, {'station': 'HOLON', 'scoring_fold': 1}, {'station': 'KFAR_MASARIK', 'scoring_fold': 1}, {'station': 'KIRYAT_BINYAMIN', 'scoring_fold': 1}, {'station': 'NIR_ISRAEL', 'scoring_fold': 1}, {'station': 'PARK_HACARMEL', 'scoring_fold': 1}, {'station': 'ROVA_TV', 'scoring_fold': 1}, {'station': 'SDEROT', 'scoring_fold': 1}, {'station': 'AHUZA_G', 'scoring_fold': 2}, {'station': 'ANTOKOLSKY', 'scoring_fold': 2}, {'station': 'ASHKELON_SOUTH', 'scoring_fold': 2}, {'station': 'BARKAI', 'scoring_fold': 2}, {'station': 'BEER_SHEVA', 'scoring_fold': 2}, {'station': 'HEFZIBA', 'scoring_fold': 2}, {'station': 'IGUD', 'scoring_fold': 2}, {'station': 'KIRYAT_BIALIK', 'scoring_fold': 2}, {'station': 'NESHER', 'scoring_fold': 2}, {'station': 'RAANANA', 'scoring_fold': 2}, {'station': 'BEGIN', 'scoring_fold': 3}, {'station': 'BNEI_ATAROT', 'scoring_fold': 3}, {'station': 'GVARAAM', 'scoring_fold': 3}, {'station': 'IRONID', 'scoring_fold': 3}, {'station': 'KIRYAT_MALAHI', 'scoring_fold': 3}, {'station': 'KVISH4', 'scoring_fold': 3}, {'station': 'NAVE_SHANAAN', 'scoring_fold': 3}, {'station': 'NEOT_HAKIKAR', 'scoring_fold': 3}, {'station': 'RISHON_LEZION', 'scoring_fold': 3}, {'station': 'YEFET_YAFO', 'scoring_fold': 3}]",
+        "model_family": "Gradient boosting",
+        "parameters": "{'learning_rate': 0.05, 'max_leaf_nodes': 15}",
+        "split_seed": "42",
+        "stage": "station_aware_cv"
+      },
+      "metrics": {
+        "cv_equal_station_mae_days": 22.45399532709766,
+        "elapsed_seconds": 6.86476962454617,
+        "improvement_over_defaults_days": -0.12800572422042578
+      }
+    },
+    {
+      "run_uuid": "0f8649481efc4c5c834f7002cad6edc8",
+      "name": "Logistic regression (CV selected)",
+      "status": "FINISHED",
+      "start_time": 1796500094590,
+      "end_time": 1796500094609,
+      "parameters": {
+        "boosting_diagnostics": "{}",
+        "cv_folds": "3",
+        "parameters": "{'C': 0.1}",
+        "pipeline_settings": "{'memory': None, 'steps': [('impute', SimpleImputer(keep_empty_features=True, strategy='median')), ('scale', StandardScaler()), ('model', LogisticRegression(C=0.1, max_iter=2000, random_state=42))], 'transform_input': None, 'verbose': False, 'impute': SimpleImputer(keep_empty_features=True, strategy='median'), 'scale': StandardScaler(), 'model': LogisticRegression(C=0.1, max_iter=2000, random_state=42), 'impute__add_indicator': False, 'impute__copy': True, 'impute__fill_value': None, 'impute__keep_empty_features': True, 'impute__missing_values': nan, 'impute__strategy': 'median', 'scale__copy': True, 'scale__with_mean': True, 'scale__with_std': True, 'model__C': 0.1, 'model__class_weight': None, 'model__dual': False, 'model__fit_intercept': True, 'model__intercept_scaling': 1, 'model__l1_ratio': 0.0, 'model__max_iter': 2000, 'model__n_jobs': None, 'model__penalty': 'deprecated', 'model__random_state': 42, 'model__solver': 'lbfgs', 'model__tol': 0.0001, 'model__verbose': 0, 'model__warm_start': False}",
+        "split_seed": "42",
+        "stage": "cv_selected_external_validation",
+        "threshold_ug_m3": "25.0"
+      },
+      "metrics": {
+        "cv_equal_station_mae_days": 21.430342976109078,
+        "daily_average_precision": 0.7415356272294371,
+        "daily_brier_score": 0.08700704910949754,
+        "equal_station_mae_days": 24.098794663695603,
+        "station_year_mae_days": 23.33670003230327
+      }
+    },
+    {
+      "run_uuid": "c1a5a18daeb046429c3cdb2ffe73a776",
+      "name": "Random Forest (CV selected)",
+      "status": "FINISHED",
+      "start_time": 1796500095330,
+      "end_time": 1796500095350,
+      "parameters": {
+        "boosting_diagnostics": "{}",
+        "cv_folds": "3",
+        "parameters": "{'max_depth': 10, 'min_samples_leaf': 5}",
+        "pipeline_settings": "{'memory': None, 'steps': [('impute', SimpleImputer(keep_empty_features=True, strategy='median')), ('model', RandomForestClassifier(max_depth=10, min_samples_leaf=5, n_jobs=-1,\n                       random_state=42))], 'transform_input': None, 'verbose': False, 'impute': SimpleImputer(keep_empty_features=True, strategy='median'), 'model': RandomForestClassifier(max_depth=10, min_samples_leaf=5, n_jobs=-1,\n                       random_state=42), 'impute__add_indicator': False, 'impute__copy': True, 'impute__fill_value': None, 'impute__keep_empty_features': True, 'impute__missing_values': nan, 'impute__strategy': 'median', 'model__bootstrap': True, 'model__ccp_alpha': 0.0, 'model__class_weight': None, 'model__criterion': 'gini', 'model__max_depth': 10, 'model__max_features': 'sqrt', 'model__max_leaf_nodes': None, 'model__max_samples': None, 'model__min_impurity_decrease': 0.0, 'model__min_samples_leaf': 5, 'model__min_samples_split': 2, 'model__min_weight_fraction_leaf': 0.0, 'model__monotonic_cst': None, 'model__n_estimators': 100, 'model__n_jobs': -1, 'model__oob_score': False, 'model__random_state': 42, 'model__verbose': 0, 'model__warm_start': False}",
+        "split_seed": "42",
+        "stage": "cv_selected_external_validation",
+        "threshold_ug_m3": "25.0"
+      },
+      "metrics": {
+        "cv_equal_station_mae_days": 22.137946009006768,
+        "daily_average_precision": 0.7599426501476841,
+        "daily_brier_score": 0.08332540983418128,
+        "equal_station_mae_days": 21.64266906596169,
+        "station_year_mae_days": 21.933960609723865
+      }
+    },
+    {
+      "run_uuid": "45789e2531d34587a599cf9bf6156e5f",
+      "name": "Gradient boosting (CV selected)",
+      "status": "FINISHED",
+      "start_time": 1796500096348,
+      "end_time": 1796500096368,
+      "parameters": {
+        "boosting_diagnostics": "{'iterations_run': 42, 'best_iteration': 32, 'best_log_loss': np.float64(0.21688120671030442), 'elapsed_seconds': 0.5433819591999054, 'hit_iteration_limit': False}",
+        "cv_folds": "3",
+        "parameters": "{'learning_rate': 0.1, 'max_leaf_nodes': 15}",
+        "pipeline_settings": "{'memory': None, 'steps': [('impute', SimpleImputer(keep_empty_features=True, strategy='median')), ('model', HistGradientBoostingClassifier(early_stopping=False, max_iter=32,\n                               max_leaf_nodes=15, random_state=42))], 'transform_input': None, 'verbose': False, 'impute': SimpleImputer(keep_empty_features=True, strategy='median'), 'model': HistGradientBoostingClassifier(early_stopping=False, max_iter=32,\n                               max_leaf_nodes=15, random_state=42), 'impute__add_indicator': False, 'impute__copy': True, 'impute__fill_value': None, 'impute__keep_empty_features': True, 'impute__missing_values': nan, 'impute__strategy': 'median', 'model__categorical_features': 'from_dtype', 'model__class_weight': None, 'model__early_stopping': False, 'model__interaction_cst': None, 'model__l2_regularization': 0.0, 'model__learning_rate': 0.1, 'model__loss': 'log_loss', 'model__max_bins': 255, 'model__max_depth': None, 'model__max_features': 1.0, 'model__max_iter': 32, 'model__max_leaf_nodes': 15, 'model__min_samples_leaf': 20, 'model__monotonic_cst': None, 'model__n_iter_no_change': 10, 'model__random_state': 42, 'model__scoring': 'loss', 'model__tol': 1e-07, 'model__validation_fraction': 0.1, 'model__verbose': 0, 'model__warm_start': False}",
+        "split_seed": "42",
+        "stage": "cv_selected_external_validation",
+        "threshold_ug_m3": "25.0"
+      },
+      "metrics": {
+        "cv_equal_station_mae_days": 22.089219923438584,
+        "daily_average_precision": 0.7486569853611604,
+        "daily_brier_score": 0.08506445448753072,
+        "equal_station_mae_days": 22.467319914407952,
+        "station_year_mae_days": 22.411002706926396
+      }
+    },
+    {
+      "run_uuid": "0a47b55de6af4eb2aa4929e1f2a54e79",
+      "name": "Random Forest (OOF sigmoid)",
+      "status": "FINISHED",
+      "start_time": 1796502111270,
+      "end_time": 1796502111295,
+      "parameters": {
+        "calibration_day_count": "61045",
+        "calibration_method": "unpenalized logistic sigmoid on OOF probabilities",
+        "calibration_station_count": "30",
+        "cv_folds": "3",
+        "forest_parameters": "{'max_depth': 10, 'min_samples_leaf': 5}",
+        "sigmoid_intercept": "-3.331197382912926",
+        "sigmoid_slope": "6.638461627847206",
+        "split_seed": "42",
+        "stage": "oof_sigmoid_external_validation"
+      },
+      "metrics": {
+        "average_precision": 0.7599426501476841,
+        "brier_score": 0.08547194460516086,
+        "count_mae_improvement_days": -0.7989976693564529,
+        "equal_station_mae_days": 22.441666735318144,
+        "mean_absolute_station_gap_pp": 6.623126562424365,
+        "pooled_rate_gap_pp": -1.7807919079254582,
+        "station_year_mae_days": 22.320049741368358
+      }
+    },
+    {
+      "run_uuid": "4fcbdccfa7ad4dc8a6fc8ce9edea3bb3",
+      "name": "Random Forest extended validation diagnostics",
+      "status": "FINISHED",
+      "start_time": 1796503849347,
+      "end_time": 1796503849363,
+      "parameters": {
+        "anomaly_cut_points": "[0.43361820011866586, 0.4501009186647046, 0.48704417132258104]",
+        "anomaly_detector": "IsolationForest",
+        "anomaly_settings": "{'bootstrap': False, 'contamination': 'auto', 'max_features': 1.0, 'max_samples': 'auto', 'n_estimators': 100, 'n_jobs': -1, 'random_state': 42, 'verbose': 0, 'warm_start': False}",
+        "classifier": "Random Forest (CV selected), no sigmoid",
+        "distance_cut_points_km": "[3.343173641915717, 6.844997589480949, 10.173756926524241]",
+        "seasonality_groups": "calendar months",
+        "stage": "extended_validation_error_analysis",
+        "training_rows": "61045",
+        "validation_rows": "15285"
+      },
+      "metrics": {
+        "ashalim_missed_high_pct": 69.42148760330579,
+        "ashalim_nearest_low_on_high_pct": 73.34710743801654,
+        "highest_anomaly_band_validation_brier": 0.12125605107162024
+      }
+    }
+  ]
+}
