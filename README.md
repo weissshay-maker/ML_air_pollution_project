@@ -39,7 +39,7 @@ From the repository root, with Python 3.12.14 and [uv](https://docs.astral.sh/uv
 uv run --locked python run_checkpoint.py
 ```
 
-The first run installs the locked dependencies. The command executes `ML_final_project.ipynb` from top to bottom and saves its outputs. Jupyter needs local sockets to start the kernel. Each run adds entries to local `mlflow.db`. A timed fresh run of the final submission and the course's 30-minute limit check are still pending.
+The first run installs the locked dependencies. The command executes `ML_final_project.ipynb` from top to bottom and saves its outputs. Jupyter needs local sockets to start the kernel. Each run adds entries to local `mlflow.db`. The project author reports that the full notebook run finished well under the course's 30-minute limit.
 
 The repository includes `artifacts/mlflow_classification_runs.json`, a read-only export of the latest recorded classification baseline, CV, validation, sigmoid, and diagnostic run parameters and metrics. It does not include the older regression history or MLflow artifacts. The final test and later exploratory results are recorded in the notebook, not in this export. A new notebook run creates its own local MLflow database.
 
